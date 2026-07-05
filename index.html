@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>吃遍鹽酥雞｜臺灣夜市教育遊戲</title>
+<style>
+:root{--red:#e94e35;--gold:#ffd34d;--cream:#fff8dc;--ink:#4a3028;--green:#35a96b;--blue:#3aa8d8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);background:#071a39}button,input{font:inherit}button{border:0;cursor:pointer;touch-action:manipulation}.hidden{display:none!important}
+#app{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(#08245155,#071a39aa),url("assets/night-market.png") center/cover fixed}
+.scene{min-height:100vh;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fade .55s both}
+.logo{margin:0 0 10px;color:#fff4b5;font-size:clamp(40px,7vw,78px);text-shadow:0 5px #aa3024,0 9px 18px #000;text-align:center}.subtitle{background:#fff9e8e8;border-radius:18px;padding:8px 20px;font-weight:900;font-size:clamp(18px,2vw,25px)}
+.card{width:min(1050px,96vw);background:#fff8e8ed;border:6px solid var(--gold);border-radius:34px;padding:clamp(16px,3vw,30px);box-shadow:0 12px 0 #893e2b,0 18px 45px #0008;text-align:center}
+.btn{padding:14px 27px;border-radius:18px;background:var(--red);color:#fff;font-size:clamp(20px,2.5vw,29px);font-weight:900;box-shadow:0 6px 0 #9e2d25;transition:.15s}.btn:hover,.btn:focus{transform:translateY(-3px);filter:brightness(1.08)}.btn.alt{background:var(--green);box-shadow:0 6px 0 #1b7547}.btn.small{font-size:19px;padding:10px 17px}.btn:disabled{filter:grayscale(1);opacity:.5;transform:none}
+.characters{display:flex;justify-content:center;gap:clamp(20px,8vw,100px);margin:15px}.character{background:#fff;border:5px solid transparent;border-radius:28px;padding:10px 24px;min-width:150px;transition:.2s}.character.selected{border-color:var(--red);background:#fff0b7;transform:scale(1.07)}.person{font-size:clamp(75px,11vw,130px);display:block;filter:drop-shadow(0 6px 2px #0003);animation:bob 2s infinite}.character b{font-size:23px}
+.namebox{display:block;width:min(430px,85%);margin:15px auto 22px;border:4px solid #e98545;border-radius:17px;padding:13px;text-align:center;font-size:25px;font-weight:900}
+.music{position:fixed;right:14px;top:14px;z-index:50;width:52px;height:52px;border-radius:50%;background:#fff7dc;color:#9e2d25;font-size:25px;box-shadow:0 4px 0 #9e2d25}
+.comic{width:min(900px,96vw)}.panel{display:grid;grid-template-columns:180px 1fr;align-items:center;min-height:270px;background:#fff8e9f2;border:7px solid #3e2a27;border-radius:25px;padding:25px;box-shadow:0 12px #0005;animation:comicIn .6s both}.panel .actors{font-size:90px;white-space:nowrap;animation:walk 1s infinite}.panel h2{color:#cf3c2e;font-size:24px}.speech{background:white;border:4px solid #44302c;border-radius:25px;padding:22px;font-size:clamp(24px,3.6vw,39px);font-weight:900;position:relative}.progress{color:#fff;font-weight:900;font-size:19px;margin:17px}.skip{background:#fff4c7;color:#633;padding:10px 18px;border-radius:15px;font-weight:900}
+.stallhead{width:min(1180px,96vw);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#9c3029;color:#fff;border:5px solid var(--gold);border-radius:22px;padding:10px 18px}.stallhead h1{margin:0;font-size:clamp(25px,4vw,44px)}.guide{font-size:clamp(18px,2.3vw,27px);font-weight:900}
+.foods{width:min(1180px,96vw);display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:13px 0}.food{background:linear-gradient(#fff,#ffe8ad);border:4px solid #e77b3f;border-radius:18px;padding:7px 4px;box-shadow:0 5px #9c402b;font-weight:900;color:#4a3028;min-width:0}.food:hover{transform:translateY(-3px)}.food img{width:100%;height:78px;object-fit:contain;display:block}.food span{font-size:clamp(14px,1.8vw,20px)}
+.modal{position:fixed;inset:0;z-index:40;background:#081b3ddb;display:flex;align-items:center;justify-content:center;padding:16px}.info{width:min(720px,96vw);background:#fff8df;border:7px solid var(--gold);border-radius:32px;padding:24px;text-align:center;box-shadow:0 12px #723326}.info h2{font-size:36px;color:#d7432d;margin:5px}.info img{height:145px;max-width:210px;object-fit:contain}.info p{font-size:21px;line-height:1.7;font-weight:800}.info .owner{font-size:55px}.actions{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.gameTop{width:min(1120px,96vw);display:flex;justify-content:space-between;gap:12px}.badge{background:#fff9df;border:5px solid var(--gold);border-radius:18px;padding:9px 16px;font-size:clamp(18px,2.5vw,27px);font-weight:900}.danger{color:#d92525;animation:pulse .5s infinite}.gamebox{width:min(1120px,96vw);background:#fff5d9ed;border:6px solid #e45a3d;border-radius:28px;padding:15px;margin:12px}.customerRow{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:18px}.customerAvatar{font-size:100px;animation:bob 1.5s infinite}.order{background:#fff;border:4px solid #47312b;border-radius:23px;padding:18px;font-size:clamp(20px,2.8vw,31px);font-weight:900}.choices{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin-top:16px}.choiceGroup{background:#fff4c8;border-radius:17px;padding:9px;border:3px solid #e3a64b}.choiceGroup h3{margin:0 0 7px;font-size:17px}.opt{display:block;width:100%;margin:5px 0;padding:8px;border-radius:11px;background:#eee;color:#543;font-weight:900}.opt.active{background:var(--gold);box-shadow:0 3px #bd792b}.foodselect{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.foodpick{background:#fff;border:2px solid #e47a42;border-radius:10px;padding:3px;font-weight:900;font-size:12px}.foodpick img{display:block;width:100%;height:42px;object-fit:contain}.foodpick.active{background:#ffd84f;outline:3px solid #db4832}.feedback{min-height:36px;font-size:25px;font-weight:900;margin:8px}.resultStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:white;border-radius:16px;padding:16px;font-size:21px;font-weight:900}.stat b{display:block;font-size:40px;color:#dd4430}
+.ending{background:linear-gradient(#06163c55,#06163ccc),url("assets/night-market.png") center/cover}.endwalk{font-size:clamp(70px,12vw,140px);animation:walk 1.1s infinite;filter:drop-shadow(0 6px 4px #000)}.endtext{color:#fff;background:#15224bd9;border:5px solid var(--gold);border-radius:25px;padding:18px;font-size:clamp(19px,2.5vw,29px);line-height:1.55;text-align:center;max-width:850px}.complete{font-size:clamp(30px,5vw,60px);color:#ffe66d;text-shadow:0 4px #b5382c;animation:pop .7s both}
+.steam{display:inline-block;animation:steam 1.5s infinite}.confetti{position:fixed;pointer-events:none;z-index:70;font-size:35px;animation:confetti 1s forwards}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes comicIn{from{opacity:0;transform:translateX(60px)}}@keyframes bob{50%{transform:translateY(-7px)}}@keyframes walk{50%{transform:translateX(10px) rotate(2deg)}}@keyframes pulse{50%{transform:scale(1.08)}}@keyframes pop{from{transform:scale(.4);opacity:0}}@keyframes steam{to{transform:translateY(-18px);opacity:0}}@keyframes confetti{to{transform:translate(var(--x),180px) rotate(500deg);opacity:0}}
+@media(max-width:800px){.scene{padding:8px}.card{padding:13px}.foods{grid-template-columns:repeat(4,1fr);gap:6px}.food img{height:60px}.panel{grid-template-columns:1fr;text-align:center}.panel .actors{font-size:68px}.choices{grid-template-columns:repeat(2,1fr)}.foodselect{grid-template-columns:repeat(5,1fr)}.customerRow{grid-template-columns:90px 1fr}.customerAvatar{font-size:66px}.resultStats{grid-template-columns:1fr}.stallhead{align-items:flex-start}.music{width:44px;height:44px}}@media(max-height:700px) and (min-width:801px){.scene{justify-content:flex-start}.food img{height:62px}.foods{gap:6px}.gamebox{margin:5px}.customerAvatar{font-size:70px}.choices{margin-top:7px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<button class="music" id="musicBtn" title="音樂開關" aria-label="音樂開關">🔊</button>
+<script>
+"use strict";
+const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const app=$("#app");
+const foods=[
+["雞排","01雞排.png","用雞胸肉或雞腿肉拍扁後，先醃製入味，再裹上地瓜粉或炸粉放進熱油炸，外皮酥脆、肉質鮮嫩，是夜市人氣美食。"],
+["鹽酥雞","02鹽酥雞.png","把雞肉切成小塊，先醃製，再裹上地瓜粉，放進熱油炸到金黃色，外酥內嫩，非常受歡迎。"],
+["米血糕","03米血糕.png","是用糯米和豬血蒸製而成，口感Q彈，是臺灣很有特色的小吃。"],
+["七里香","04七里香.png","其實就是雞屁股，因為烤或炸後香味四溢，所以大家稱它七里香。"],
+["龍珠","05龍珠.png","指的就是魷魚、花枝等動物的「嘴巴」。因為形狀圓潤如珠且數量稀少，因而被稱為「龍珠」。"],
+["甜不辣","06甜不辣.png","主要是魚漿加入麵粉製作，炸過後外酥內Q。"],
+["雞胗","07雞胗.png","雞胗是雞的胃，經過清洗、醃製後油炸，口感有嚼勁，是夜市常見的小吃。"],
+["雞皮","08雞皮.png","雞肉外層的皮，經過調味後放入油鍋炸至金黃酥脆，吃起來香香脆脆，深受許多人喜愛。"],
+["三角骨","09三角骨.png","雞翅與背部附近的小骨頭，帶有一些肉，醃製後油炸，啃起來香酥有味，很適合慢慢品嚐。"],
+["米腸","10米腸.png","把糯米調味後灌進豬腸衣，再蒸熟製成。炸過或烤過後外皮香、裡面Q彈，是臺灣特色美食。"],
+["雞蛋豆腐","11雞蛋豆腐.png","用雞蛋、黃豆和水製成，口感滑嫩。裹粉油炸後外皮金黃酥脆，裡面仍然十分柔軟。"],
+["百頁豆腐","12百頁豆腐.png","用黃豆製成，再加入植物油等材料壓製而成，口感細嫩又有彈性，炸過後外酥內軟。"],
+["魚板","13魚板.png","魚板是把魚肉打成魚漿，再加入調味料製成。切片後油炸或煮湯都很好吃，吃起來有彈性。"],
+["貢丸","14貢丸.png","用豬肉反覆攪打製成肉漿，再搓成圓球煮熟，因此吃起來又Q又有彈性。"],
+["花枝丸","15花枝丸.png","用花枝（烏賊）和魚漿混合製成，再做成圓球炸熟。咬下去可以吃到花枝塊，口感Q彈鮮甜。"],
+["銀絲捲","16銀絲卷.png","麵粉發酵後做成的麵食，裡面有一層層細細的麵絲。炸過後外酥內軟，也可以沾煉乳一起吃。"],
+["杏鮑菇","17杏鮑菇.png","一種菇類，切成塊狀後裹粉油炸，吃起來多汁又有嚼勁，是許多人喜歡的蔬菜類炸物。"],
+["玉米筍","18玉米筍.png","還沒成熟的小玉米，清洗後直接油炸或烤熟，口感鮮甜又清脆，也是很受歡迎的蔬菜。"],
+["甜芋粿","19甜芋粿.png","將芋頭切絲後與糖水、粉漿混合蒸熟，冷卻後切塊即可直接享用或油炸，口感外酥內Q、芋香濃郁。"],
+["柳葉魚","20柳葉魚.png","柳葉魚是一種小型海魚，整尾裹粉油炸即可食用。母魚肚子裡常有滿滿魚卵，吃起來特別香又有口感。"]
+].map((x,i)=>({id:i+1,name:x[0],img:"food icons/"+x[1],desc:x[2]}));
+const state={name:"小玩家",gender:"boy",music:true,customer:0,success:0,fail:0,timer:null,left:20,order:null,choice:{}};
+let audioCtx,ambience;
+function audio(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();return audioCtx}
+function tone(freq=440,d=.12,type="sine",vol=.05){if(!state.music)return;const c=audio(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+d)}
+function sound(kind){if(kind==="ok"){tone(523,.14);setTimeout(()=>tone(784,.22),120)}else if(kind==="bad")tone(155,.35,"sawtooth",.035);else if(kind==="end"){[523,659,784,1047].forEach((n,i)=>setTimeout(()=>tone(n,.3),i*130))}else tone(330,.08)}
+function startAmbience(){if(!state.music||ambience)return;const c=audio(),g=c.createGain(),o=c.createOscillator();o.type="triangle";o.frequency.value=82;g.gain.value=.012;o.connect(g).connect(c.destination);o.start();ambience={o,g}}
+$("#musicBtn").onclick=()=>{state.music=!state.music;$("#musicBtn").textContent=state.music?"🔊":"🔇";if(!state.music&&ambience){ambience.o.stop();ambience=null}else startAmbience()};
+function set(html){clearInterval(state.timer);app.innerHTML=html;scrollTo(0,0)}
+function hero(){set(`<section class="scene"><h1 class="logo">🍗 吃遍鹽酥雞</h1><div class="subtitle">臺灣夜市文化大冒險</div><div class="card"><h2>選擇你的冒險角色</h2><div class="characters"><button class="character selected" data-g="boy"><span class="person">👦🏻</span><b>小男孩</b></button><button class="character" data-g="girl"><span class="person">👧🏻</span><b>小女孩</b></button></div><label for="playerName"><b>請輸入你的名字</b></label><input class="namebox" id="playerName" maxlength="10" placeholder="例如：慈慈" autocomplete="off"><button class="btn" id="start">開始冒險 ▶</button></div></section>`);
+ $$(".character").forEach(b=>b.onclick=()=>{$$(".character").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");state.gender=b.dataset.g;sound()});
+ $("#start").onclick=()=>{state.name=$("#playerName").value.trim()||"小玩家";startAmbience();intro()};
+}
+const frames=[
+[()=>`👴🏻　${state.gender==="boy"?"👦🏻":"👧🏻"}`,"阿公","今天帶你去吃最好吃的夜市！","夜市入口"],
+[()=>`🧋　${state.gender==="boy"?"👦🏻":"👧🏻"}`,()=>state.name,"哇！好多飲料！","珍珠奶茶攤"],
+[()=>`🍳　${state.gender==="boy"?"👦🏻":"👧🏻"}`,()=>state.name,"聞起來好香！","蚵仔煎攤"],
+["🍡　👴🏻","旁白","紅通通的糖葫蘆，在燈光下閃閃發亮！","糖葫蘆攤"],
+["👨🏻‍🍳　🍗","鹽酥雞老闆","歡迎光臨！今天想吃什麼呢？","鹽酥雞攤"]
+];
+function intro(){let i=0;const show=()=>{const f=frames[i],v=x=>typeof x==="function"?x():x;set(`<section class="scene"><div class="comic"><div class="panel"><div><div class="actors">${v(f[0])}</div><h2>${i+1}．${v(f[3])}</h2></div><div class="speech"><small>${v(f[1])}：</small><br>${v(f[2])}</div></div><div class="progress">${i+1}／5　<button class="skip" id="next">${i===4?"認識食材 ▶":"下一格 ▶"}</button></div></div></section>`);$("#next").onclick=()=>{sound();if(++i<frames.length)show();else ingredients()};state.timer=setTimeout(()=>{if(++i<frames.length)show();else ingredients()},3300)};show()}
+function ingredients(){set(`<section class="scene" style="justify-content:flex-start"><header class="stallhead"><div><h1>第三幕｜認識食材</h1><div class="guide">${state.gender==="boy"?"👦🏻":"👧🏻"} ${state.name}：這是什麼呢？</div></div><button class="btn small" id="toGame">開始點餐 ▶</button></header><div class="foods">${foods.map(f=>`<button class="food" data-id="${f.id}"><img src="${f.img}" alt="${f.name}"><span>${f.id}. ${f.name}</span></button>`).join("")}</div></section>`);
+ $$(".food").forEach(b=>b.onclick=()=>foodInfo(+b.dataset.id));$("#toGame").onclick=instructions}
+function foodInfo(id){const f=foods[id-1];document.body.insertAdjacentHTML("beforeend",`<div class="modal" id="foodModal"><div class="info"><div class="owner">👨🏻‍🍳</div><img src="${f.img}" alt="${f.name}"><h2>${f.id}. ${f.name}</h2><p>老闆：${f.desc}</p><div class="actions"><button class="btn small alt" id="more">繼續看其他食材</button><button class="btn small" id="goOrder">開始點餐</button></div></div></div>`);sound();$("#more").onclick=()=>$("#foodModal").remove();$("#goOrder").onclick=()=>{$("#foodModal").remove();instructions()}}
+function instructions(){set(`<section class="scene"><div class="info"><div class="owner">👨🏻‍🍳</div><h1>第四幕｜我是鹽酥雞老闆</h1><p>你現在是鹽酥雞老闆！請依照客人的需求完成料理。<br>共有 <b>10 位客人</b>，每位客人只有 <b>20 秒</b>。<br>選好食材、切法、九層塔、蒜頭和辣度後，按下【送餐】。</p><button class="btn" id="play">開始遊戲</button></div></section>`);$("#play").onclick=()=>{state.customer=0;state.success=0;state.fail=0;nextCustomer()}}
+const people=[["👧🏻","小學生"],["👨🏻‍💼","上班族"],["👩🏻‍💼","上班族"],["👩🏻‍🦱","大學生"],["👨🏻‍🦳","老爺爺"],["👩🏻‍🦰","媽媽"],["👨🏻‍🦱","爸爸"],["🧑🏻","觀光客"],["👵🏻","老奶奶"],["👦🏻","小學生"]];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function nextCustomer(){if(state.customer>=10)return results();state.customer++;state.left=20;state.choice={};const p=people[(state.customer-1)%people.length],f=pick(foods),o={food:f.name,cut:pick(["切","不切"]),basil:pick(["加","不加"]),garlic:pick(["加","不加"]),spicy:pick(["不辣","小辣","中辣","大辣"])};state.order=o;
+ set(`<section class="scene" style="justify-content:flex-start"><div class="gameTop"><div class="badge">第 ${state.customer} 位／共 10 位</div><div class="badge" id="clock">⏱️ <span id="seconds">20</span> 秒</div></div><div class="gamebox"><div class="customerRow"><div class="customerAvatar">${p[0]}<small style="display:block;font-size:17px">${p[1]}</small></div><div class="order">我要<b>${o.food}</b>，${o.cut}，九層塔${o.basil}，蒜頭${o.garlic}，<b>${o.spicy}</b>。</div></div><div class="feedback" id="feedback">請仔細看清楚客人的需求！</div><div class="choices"><div class="foodselect">${foods.map(f=>`<button class="foodpick" data-food="${f.name}"><img src="${f.img}" alt="">${f.name}</button>`).join("")}</div>${group("cut","切法",["切","不切"])}${group("basil","九層塔",["加","不加"])}${group("garlic","蒜頭",["加","不加"])}${group("spicy","辣度",["不辣","小辣","中辣","大辣"])}<div class="choiceGroup"><h3>完成了嗎？</h3><button class="btn small alt" id="serve" disabled>🍽️ 送餐</button></div></div></div></section>`);
+ $$(".foodpick").forEach(b=>b.onclick=()=>choose(b,"food",b.dataset.food));$$(".opt").forEach(b=>b.onclick=()=>choose(b,b.dataset.key,b.dataset.val));$("#serve").onclick=serve;
+ state.timer=setInterval(()=>{state.left--;$("#seconds").textContent=state.left;if(state.left<=5)$("#clock").classList.add("danger");if(state.left<=0){clearInterval(state.timer);state.fail++;$("#feedback").textContent="客人：「太久了，我不要了。」";sound("bad");setTimeout(nextCustomer,1400)}},1000)}
+function group(key,title,vals){return `<div class="choiceGroup"><h3>${title}</h3>${vals.map(v=>`<button class="opt" data-key="${key}" data-val="${v}">${v}</button>`).join("")}</div>`}
+function choose(btn,key,val){state.choice[key]=val;if(key==="food")$$(".foodpick").forEach(x=>x.classList.remove("active"));else $$(`.opt[data-key="${key}"]`).forEach(x=>x.classList.remove("active"));btn.classList.add("active");$("#serve").disabled=!["food","cut","basil","garlic","spicy"].every(k=>state.choice[k]);sound()}
+function serve(){clearInterval(state.timer);const ok=Object.keys(state.order).every(k=>state.choice[k]===state.order[k]);$("#serve").disabled=true;if(ok){state.success++;$("#feedback").textContent="✨ 完全正確！完成一道餐點！";sound("ok");confetti()}else{state.fail++;$("#feedback").textContent="客人：「這不是我點的喔！」";sound("bad")}setTimeout(nextCustomer,1500)}
+function confetti(){for(let i=0;i<18;i++){const e=document.createElement("i");e.className="confetti";e.textContent=pick(["🎉","✨","⭐","🍗"]);e.style.left=Math.random()*100+"vw";e.style.top="-30px";e.style.setProperty("--x",(Math.random()*180-90)+"px");document.body.append(e);setTimeout(()=>e.remove(),1100)}}
+function results(){const rate=state.success*10;set(`<section class="scene"><div class="info"><div class="owner">👨🏻‍🍳</div><h1>今天辛苦了，${state.name}！</h1><p>今天總共完成 <b>${state.success}</b> 道餐點！</p><div class="resultStats"><div class="stat"><b>${state.success}</b>成功完成</div><div class="stat"><b>${state.fail}</b>失敗餐點</div><div class="stat"><b>${rate}%</b>完成率</div></div><p>10 秒後，故事將繼續…… <span id="resultCount">10</span></p><button class="btn small" id="endNow">繼續故事 ▶</button></div></section>`);sound("end");let n=10;state.timer=setInterval(()=>{n--;$("#resultCount").textContent=n;if(n<=0)ending()},1000);$("#endNow").onclick=ending}
+function ending(){clearInterval(state.timer);set(`<section class="scene ending"><div class="endwalk">${state.gender==="boy"?"👦🏻":"👧🏻"}🛍️　👴🏻🛍️ <span class="steam">♨</span></div><div class="endtext"><b>${state.name}：</b>今天真的學到了好多！<br>原來鹽酥雞有這麼多食材！<br><br><b>阿公：</b>下次再帶你來夜市，吃更多臺灣美食！<br><br><b>${state.name}：</b>好！我最喜歡臺灣夜市了！</div><h1 class="complete">🎉 恭喜完成《吃遍鹽酥雞》！</h1><div class="subtitle">你今天認識了 20 種鹽酥雞食材，也學會了完整的臺灣夜市點餐方式！</div><br><button class="btn" id="again">再玩一次</button></section>`);sound("end");$("#again").onclick=hero}
+hero();
+</script>
+</body>
+</html>
